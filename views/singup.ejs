@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Signup Page</title>
+</head>
+<body>
+  <h2>Signup Page</h2>
+ <form action="/registration" method="POST">
+  <input type="hidden" name="_csrf" value="<%=csrfToken%>">
+  <input type="text" name="username" placeholder="Enter username" required />
+  <input type="password" name="userpassword" placeholder="Enter password" required />
+  <button type="submit">Register</button>
+</form>
+
+</body>
+</html>

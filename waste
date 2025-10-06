@@ -1,0 +1,305 @@
+// const express = require("express");
+// const cors = require("cors");
+
+// const app = express();
+// const PORT = 5000;
+// const connectDB = require("./db/connectdb");
+// const auth = require("./midelware/auth");
+//  // 👈 relative path صحیح کرو
+
+// const DATABASE_URL = "mongodb://localhost:27017/crud";
+
+// // Database connect
+// connectDB(DATABASE_URL);
+
+// app.use(cors());
+// app.use(express.json());
+
+
+// // Routes import
+// const route = require("./routes/item");
+
+// // Use route
+// app.use("/", route);
+
+// // Example protected route using auth middleware
+// app.get("/protected", auth, (req, res) => {
+//   res.json({ message: "You are authorized ✅" });
+// });
+
+// // Server start
+// app.listen(PORT, () => {
+//   console.log(`🚀 Server running on http://localhost:${PORT}`);
+// });
+
+
+
+
+// auty
+// const jwt = require('jsonwebtoken');
+
+// const auth = async (req, res, next) => {
+//   try {
+//     const bearerHeader = req.headers['authorization'];
+//     if (typeof bearerHeader !== 'undefined') {
+//       const token = bearerHeader.split(' ')[1];   // ✅ fixed
+//       const user = jwt.verify(token, process.env.JWT_SCRIPT);
+//       console.log(user);
+//       req.token = user;
+//       next();
+//     } else {
+//       res.status(401).json({ message: "No token provided" });
+//     }
+//   } catch (error) {
+//     res.status(401).json({ message: "Invalid token provided" });
+//   }
+// };
+
+// module.exports = auth;
+
+
+
+
+
+// ClipboardItemconst express= require('express')
+// const router= express.Router()
+// const User= require('../models/user.models')
+// const bcrypt= require('bcryptjs')
+// const jwt=require('jsonwebtoken')
+// const dotenv= require('dotenv')
+// const { body,validationResult } = require('express-validator')
+// dotenv.config()
+
+
+// router.post(
+//   "/login",
+//   [
+//     body("name").notEmpty().withMessage("Name is empty"),
+//     body("password").isLength({ min: 3 }).withMessage("Password is too short"),
+//   ],
+//   (req, res) => {
+//     const error = validationResult(req);
+//     if (!error.isEmpty()) {
+//       return res.status(400).json({ errors: error.array() });
+//     }
+
+//     res.json({ message: "Login successful ✅" });
+//   }
+// );
+// router.post('/register',async(req,res)=>{
+//     try {
+//           const {username,email,password}=req.body
+//        const existingUser=await User.findOne({$or:[{username},{email}]})
+//        if(existingUser) return res.status(400).json({message:"email or usename is already use"})
+//        const hashedPassword = await bcrypt.hash(password, 10);
+
+//     const user= new User({username,email,password:hashedPassword})
+//     const savedUser=await user.save()
+//     res.json(savedUser)
+//     } catch (error) {
+//         res.status(500).json({message:error.message})
+//     }
+// })
+
+
+
+// router.post('/login', async (req, res) => {
+//   try {
+//     const { username, password } = req.body;
+
+//     // ✅ Step 1: input validate
+//     if (!username || !password) {
+//       return res.status(400).json({ message: "Username اور Password لازمی ہیں" });
+//     }
+
+//     // ✅ Step 2: user check
+//     const user = await User.findOne({ username });
+//     if (!user) {
+//       return res.status(400).json({ message: "Username غلط ہے" });
+//     }
+
+//     // ✅ Step 3: password compare
+//     const isMatch = await bcrypt.compare(password, user.password);
+//     if (!isMatch) {
+//       return res.status(400).json({ message: "Password غلط ہے" });
+//     }
+
+//     // ✅ Step 4: token create
+//     const token = jwt.sign(
+//       { userId: user._id, username: user.username },
+//       process.env.JWT_SCRIPT,
+//       { expiresIn: "1h" }
+//     );
+
+//     res.json({ token });
+//   } catch (error) {
+//     res.status(500).json({ message: error.message });
+//   }
+// });
+
+// router.post('/logout',async(req,res)=>{
+//     try {
+        
+//     } catch (error) {
+//         console.log("JWT Secret:", process.env.JWT_SCRIPT);
+
+//         res.json({message:"logout successfuly"})
+//     }
+// })
+// module.exports=router
+
+
+
+
+// usermo
+// const mongoose= require('mongoose')
+// const newSchema= new mongoose.Schema({
+//     username:{
+//         type:String,
+//         require:true,
+//         unique:true,
+//     },
+//       email:{
+//         type:String,
+//         require:true,
+//         unique:true,
+//     },
+//       password:{
+//         type:String,
+//         require:true,
+       
+//     },
+//       createdAt:{
+//         type:Date,
+//         require:true,
+//         default:Date.now
+//     },
+// })
+// const User= mongoose.model('User',newSchema)
+// module.exports=User
+
+
+
+
+
+
+
+
+// JWT_SCRIPT=Yahubaba$123$
+
+
+
+
+
+
+
+
+
+
+// const mongoose=require("mongoose")
+// const connectDB=async(DATABASE_URL)=>{
+// try {
+//     const DB_OPTION={
+//         dbName:"crud"
+//     }
+//     const data=await mongoose.connect(DATABASE_URL,DB_OPTION)
+//     if(data){
+//         console.log("Database is connected is susccefully")
+//     }else{
+//         console.log("Database is disconnected")
+//     }
+// } catch (error) {
+//   console.log("error.message")  
+// }
+// }
+// module.exports=connectDB
+
+
+
+
+
+
+
+
+
+
+// schema
+
+
+// const StudentModel = require("../Schema/crudSchema");
+
+// // ✅ Create Record
+// // ✅ Get All Records
+// const getAllRecords = async (req, res) => {
+//   try {
+//     const data = await StudentModel.find();
+//     return res.status(200).json(data);
+//   } catch (error) {
+//     console.log("Get Error:", error.message);
+//     return res.status(500).json({ message: "❌ Internal server error" });
+//   }
+// };
+
+// const NewRecorad = async (req, res) => {
+//   try {
+//     const { name, city, age } = req.body;
+//     const data = new StudentModel({
+//       name,
+//       city,
+//       age,
+//     });
+
+//     await data.save();
+//     console.log("✅ New record added:", data);
+
+//     res.json(data);
+//   } catch (error) {
+//     console.log(error.message);
+//     res.status(500).json({ error: error.message });
+//   }
+// };
+
+// // ✅ Update Record (ابھی simple رکھا ہے)
+// // Update Record
+// // ✅ Update Record
+// const updateRecorad = async (req, res) => {
+//   try {
+//     const id = req.params.id.trim();
+
+//     // نیا data جو update کرنا ہے وہ body سے آئے گا
+//     const updatedData = req.body;
+
+//     // { new: true } لگانے سے update کے بعد نیا record واپس ملتا ہے
+//     const result = await StudentModel.findByIdAndUpdate(id, updatedData, { new: true });
+
+//     if (!result) {
+//       return res.status(404).json({ message: "❌ Record not found" });
+//     }
+
+//     return res.status(200).json({
+//       message: "✅ Record updated successfully",
+//       updatedRecord: result,
+//     });
+//   } catch (error) {
+//     console.log("Update Error:", error.message);
+//     return res.status(500).json({ message: "❌ Internal server error" });
+//   }
+// };
+
+
+// // ✅ Delete Record
+// const deleteRecorad = async (req, res) => {
+//   try {
+//     const id = req.params.id.trim()
+//     const result=await StudentModel.findByIdAndDelete(id)
+//     if(!result){
+//      return res.status(404).json({message:"record not found"})
+//     }
+//     return res.status(202).json({message:"record is deleted",deleteRecorad:result})
+//   } catch (error) {
+//     console.log( "Delete error:",error.message)
+//     return res.status(500).json({ message: "❌ Internal server error" });
+//   }
+// }
+
+// module.exports = { NewRecorad, updateRecorad, deleteRecorad,getAllRecords };
